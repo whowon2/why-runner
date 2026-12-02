@@ -8,6 +8,7 @@
 \usepackage[utf8]{inputenc}
 
 \usepackage{float}
+\usepackage{flafter} % floats never appear before their first mention
 \usepackage{array}
 
 \sloppy
@@ -29,24 +30,30 @@
 \maketitle
 
 \begin{abstract}
-  Online judges give novice programmers immediate correction, but they were designed for contests: a failed submission returns a bare verdict such as ``Wrong Answer'', and teachers find them hard to adapt to coursework. This paper asks how an online judge can be designed to support the teaching of introductory programming, and how novices perceive it in class. Following a design-based research approach, we built WhyRunner, an educational judge that combines teacher-curated lessons, feedback that keeps hidden tests confidential, and AI hints instructed to explain the error without giving the fix. In a first classroom use, 30 first-year technical high-school students, 24 of whom had never used a judge, solved an exercise list; the mean System Usability Scale score was 72.1, above the benchmark of 68, the AI hints were the feature students valued most, and exact output matching was the main obstacle. The evidence is limited to students' perceptions in one lesson.
+  Online judges give novice programmers immediate correction, but they were designed for contests: a failed submission returns a bare verdict such as ``Wrong Answer'', and teachers find them hard to adapt to coursework. This paper asks how an online judge can be designed to support the teaching of introductory programming, and how novices perceive it in class. Following a design-based research approach, we built WhyRunner, an educational judge that combines teacher-curated lessons, feedback that keeps hidden tests confidential, and AI hints instructed to explain the error without giving the fix. In a first classroom use, 30 first-year technical high-school students, 24 of whom had never used a judge, solved an exercise list and answered a questionnaire combining the System Usability Scale (SUS), Likert items on the activity, and open questions. The mean SUS score was 72.1, above the benchmark of 68; in the open answers, the AI hints were the most cited help, which a Likert item also rated as helping without giving the answer (4.0 of 5), and exact output matching was the most frequent complaint. The evidence is limited to students' perceptions in one lesson.
 \end{abstract}
 
 \begin{otherlanguage}{brazilian}
 \begin{resumo}
-  Juízes online dão correção imediata a programadores iniciantes, mas foram projetados para competições: uma submissão com falha devolve apenas um veredito como ``Resposta Errada'', e professores têm dificuldade em adaptá-los às atividades da disciplina. Este artigo investiga como um juiz online pode ser projetado para apoiar o ensino introdutório de programação e como iniciantes o percebem em sala. Seguindo uma abordagem de pesquisa baseada em design, construímos o WhyRunner, um juiz educacional aberto que combina aulas curadas pelo professor, feedback que preserva o sigilo dos casos de teste ocultos e dicas de IA instruídas a explicar o erro sem entregar a correção. Num primeiro uso em sala, 30 alunos do primeiro ano do ensino médio técnico, 24 dos quais nunca tinham usado um juiz, resolveram uma lista de exercícios; a nota média na System Usability Scale foi 72,1, acima da referência de 68, as dicas de IA foram o recurso mais valorizado e a comparação exata da saída foi o principal obstáculo. A evidência se limita à percepção dos alunos em uma aula.
+  Juízes online dão correção imediata a programadores iniciantes, mas foram projetados para competições: uma submissão com falha devolve apenas um veredito como ``Resposta Errada'', e professores têm dificuldade em adaptá-los às atividades da disciplina. Este artigo investiga como um juiz online pode ser projetado para apoiar o ensino introdutório de programação e como iniciantes o percebem em sala. Seguindo uma abordagem de pesquisa baseada em design, construímos o WhyRunner, um juiz educacional aberto que combina aulas curadas pelo professor, feedback que preserva o sigilo dos casos de teste ocultos e dicas de IA instruídas a explicar o erro sem entregar a correção. Num primeiro uso em sala, 30 alunos do primeiro ano do ensino médio técnico, 24 dos quais nunca tinham usado um juiz, resolveram uma lista de exercícios e responderam a um questionário que combina a System Usability Scale (SUS), itens Likert sobre a atividade e perguntas abertas. A nota SUS média foi 72,1, acima da referência de 68; nas respostas abertas, as dicas de IA foram a ajuda mais citada, também avaliadas em um item Likert como úteis sem entregar a resposta (4,0 de 5), e a comparação exata da saída foi a queixa mais frequente. A evidência se limita à percepção dos alunos em uma aula.
 \end{resumo}
 \end{otherlanguage}
 
 \section{Introduction}
 
-Automatic assessment of programming exercises is common in introductory courses \cite{alamutka2005survey,ihantola2010review}, and online judges, which run a submitted program against predefined test cases and return a verdict, are its most widespread form \cite{wasik2018survey}. For a novice, the immediacy of that correction is valuable, but its content is poor: most judges were built for contests, where fairness requires that a failed submission receive only a verdict such as ``Wrong Answer'' or ``Time Limit Exceeded''. Feedback research shows that feedback helps learning when it tells the learner where they stand and how to proceed \cite{hattie2007power}, and reviews of automated feedback for programming find that most tools report \emph{whether} a program is wrong rather than \emph{why} \cite{keuning2018systematic}. Teachers, in turn, find contest judges rigid when they want to assign an ordered list, follow each student, or require a particular approach.
+Automatic assessment of programming exercises is common in introductory courses \cite{alamutka2005survey,ihantola2010review}, and online judges, which run a submitted program against predefined test cases and return a verdict, are its most widespread form \cite{wasik2018survey}. For a novice, the immediacy of that correction is valuable, but its content is poor: most judges were built for contests, where fairness requires that a failed submission receive only a verdict such as ``Wrong Answer'' or ``Time Limit Exceeded''. Feedback research shows that feedback helps learning when it tells the learner where they stand and how to proceed \cite{hattie2007power}, and reviews of automated feedback for programming find that most tools report \emph{whether} a program is wrong rather than \emph{why} \cite{keuning2018systematic}. Teachers, in turn, find contest judges rigid when they want to assign an ordered list, follow each student, or require a particular approach. Usability matters as much as content: a novice's working memory is already taxed by the programming task, and an interface that is hard to use adds load that does not contribute to learning \cite{sweller1998cognitive}, so a teaching tool must be easy to use, not only correct (\S\ref{sec:background}).
 
 Large language models (LLMs) now make explanatory feedback cheap, and tools such as CodeHelp \cite{liffiton2023codehelp} and CodeAid \cite{kazemitabaar2024codeaid} have shown that an assistant can be constrained to help without writing the solution. These assistants, however, live outside the judge: they do not see the test that failed, and a judge that simply forwards its failure report to students would reveal the hidden tests that keep grading honest. The problem addressed here is therefore how to bring guided, explanatory feedback \emph{into} the judging loop of a classroom without giving away answers or tests, and in a form a teacher can organize.
 
-\textbf{Research question.} \emph{How can an online judge be designed to support the teaching of introductory programming, and how do novice students perceive such a judge in a real class?} We split it into two sub-questions: (RQ1) which design choices adapt a contest judge to classroom teaching, and (RQ2) how novices perceive its usability and its feedback, including AI hints, in a first classroom use.
+\textbf{Research question.} \emph{How can an online judge be designed to support the teaching of introductory programming, and how do novice students perceive such a judge in a real class?} We split it into two sub-questions: (RQ1) which design choices adapt a contest judge to classroom teaching, and (RQ2) how novices perceive its usability and its feedback, including AI hints, in a first classroom use. RQ2 is answered with a questionnaire applied right after the lesson that combines the SUS, Likert items on the activity, and open questions (\S\ref{sec:methodology}).
 
-\textbf{Contributions.} (1) A set of design principles for an educational judge, derived from the literature and an exploratory use, and their realization in WhyRunner: teacher-curated lessons with a gradebook and visual answer modes, verdicts and failure reports filtered to keep hidden tests confidential, and AI hints instructed to explain the error without giving the fix (\S\ref{sec:design}). (2) An implementation whose technical correctness was checked with a reproducible benchmark suite (\S\ref{sec:validation}). (3) A first classroom evaluation with 30 novice students, reporting usability, perceived usefulness of the feedback, and the obstacles they met, together with the changes those obstacles motivated (\S\ref{sec:evaluation-status}).
+\textbf{Contributions.} (1) A set of design principles for an educational judge, derived from the literature and an exploratory use, and their realization in WhyRunner: teacher-curated lessons with a gradebook and visual answer modes, verdicts and failure reports filtered to keep hidden tests confidential, and AI hints instructed to explain the error without giving the fix (\S\ref{sec:design}); (2) an implementation whose technical correctness was checked with a reproducible benchmark suite (\S\ref{sec:validation}); and (3) a first classroom evaluation with 30 novice students, reporting usability, perceived usefulness of the feedback, and the obstacles they met, together with the changes those obstacles motivated (\S\ref{sec:evaluation-status}).
+
+\section{Background}\label{sec:background}
+
+\textbf{Challenges in teaching programming.} Learning to program is difficult for novices: they must acquire knowledge of a language and, separately, the strategies to use it, and writing a program from a problem statement is harder for them than understanding an existing one \cite{robins2003learning}. Introductory programming courses accordingly keep high failure and dropout rates despite pedagogical innovations \cite{watson2014failure,medeiros2019slr}. Two needs follow. Novices need frequent practice with timely feedback, which a teacher cannot give each student by hand in a large class; automated assessment arose largely to provide it at scale \cite{alamutka2005survey}. And that feedback must help the student see why a program fails and how to proceed \cite{hattie2007power}, not only that it fails \cite{keuning2018systematic}.
+
+\textbf{Usability engineering and learning.} Usability is the extent to which a system can be used by specified users to achieve specified goals with effectiveness, efficiency, and satisfaction in a specified context of use \cite{iso9241-11}. Usability engineering treats it as a set of attributes (learnability, efficiency, memorability, few errors, and satisfaction) that are designed for and measured throughout an iterative development process \cite{nielsen1993usability}, which fits the iterative, design-based approach of this work (\S\ref{sec:methodology}). In education, usability also bears on learning: cognitive load theory holds that working memory is limited, and that the load imposed by how a task is presented, rather than by its content, does not contribute to learning and can hinder it \cite{sweller1998cognitive}. A judge with a confusing interface makes the novice spend on the tool the effort that should go into the program. The evaluation of educational software must therefore consider both its usability and its didactic effectiveness \cite{ardito2006usability}; accordingly, our evaluation measures usability with the standardized SUS and, separately, asks students whether the feedback helped them.
 
 \section{Related Work}\label{sec:related}
 
@@ -69,7 +76,7 @@ Judges code against tests        & Yes & Yes & Yes & Yes & Yes & Yes$^a$ & Yes &
 Teacher-curated lists, tracking  & No  & No  & Yes & Yes & Yes$^b$ & Yes & No & No  & Yes \\
 Contests with live standings     & Yes & Yes & Yes & Yes & No  & n/r & n/r & No  & Yes \\
 Explanatory (LLM) feedback       & No  & No  & n/r & No  & No  & No  & No  & Yes & Yes \\
-Feedback sees the failing test   & --- & --- & --- & --- & --- & --- & --- & No  & Yes \\
+Feedback informed by the failing test case & --- & --- & --- & --- & --- & --- & --- & No  & Yes \\
 Visual answer modes (blocks, Parsons) & No & No & n/r & No & n/r & No & No & --- & Yes \\
 Required approach (solution constraints) & No & No & n/r & n/r & n/r & No & No & --- & Yes \\
 \hline
@@ -85,7 +92,7 @@ The work follows design-based research, in which an intervention for a real educ
 
 \textbf{(2) Development and technical validation.} WhyRunner was developed iteratively. Because feedback that is wrong or that leaks tests would undermine any teaching use, its correctness was checked with automated tests and a reproducible benchmark suite before the classroom use (\S\ref{sec:validation}).
 
-\textbf{(3) Classroom evaluation.} \emph{Setting and participants:} a first-year class of the Técnico em Informática course integrated with high school at IFMG, on 29 October 2026; students solved one lesson with two Python problems during a regular class, with the developer present. \emph{Instruments:} the evaluation instrument is built into the system: when a contest or lesson ends, participants are invited to a questionnaire (eligibility checked on the server), with an informed-consent term, the System Usability Scale (SUS) \cite{brooke1996sus}, activity-specific Likert items, and open questions; a researcher-only page summarizes and exports the anonymous responses. \emph{Analysis:} SUS scores are computed per respondent and compared with the benchmark of 68 \cite{sauro2011sus} and the adjective scale \cite{bangor2009sus}; Likert items are summarized by their means; open answers were grouped into themes and the mentions of each theme counted \cite{braun2006thematic}; for the most frequent complaint, the stored submissions were inspected to check its cause. The study is descriptive: it has no comparison group or pre/post measure, so it addresses perception (RQ2), not learning gains.
+\textbf{(3) Classroom evaluation.} \emph{Setting and participants:} a first-year class of the Computer Technician course (\emph{Técnico em Informática}) integrated with high school at IFMG, on 29 October 2026; during a regular class, students solved one lesson with two programming problems to be solved in the Python language, with the developer present. \emph{Instruments:} the evaluation instrument is built into the system: when a contest or lesson ends, participants are invited to a questionnaire (eligibility checked on the server) with an informed-consent term and four parts: (a) a profile (course, prior experience with online judges, and language used); (b) the System Usability Scale (SUS) \cite{brooke1996sus}, ten standardized items that measure perceived usability; (c) seven activity-specific Likert items (1 = strongly disagree to 5 = strongly agree) on joining the class and finding the list, handing in the list, the judge's feedback, the answer mode, the AI hints, confidence in programming after the list, and willingness to use the system to study alone (the answer-mode and AI-hint items were optional); and (d) three open questions: what helped most, what hindered, was missing or should change, and free comments. A researcher-only page summarizes and exports the anonymous responses. \emph{Analysis:} SUS scores are computed per respondent and compared with the benchmark of 68 \cite{sauro2011sus} and the adjective scale \cite{bangor2009sus}; Likert items are summarized by their means; open answers were grouped into themes and the mentions of each theme counted \cite{braun2006thematic}; for the most frequent complaint, the stored submissions were inspected to check its cause. The study is descriptive: it has no comparison group or pre/post measure, so it addresses perception (RQ2), not learning gains.
 
 \section{WhyRunner: Design for Teaching}\label{sec:design}
 
@@ -124,18 +131,18 @@ The scripts and raw data behind these figures are in the repository's \texttt{be
 
 \textbf{Usability.} The mean SUS score was 72.1 (median 76.2, SD 18.3, range 22.5--95; 95\% CI about 65.6--78.6), above the benchmark of 68 \cite{sauro2011sus} and in the ``good'' range of the adjective scale \cite{bangor2009sus}. The spread is wide (Figure~\ref{fig:sus-bands}): 13 respondents scored 80.3 or more, 4 between 68 and 80, 8 between 51 and 67, and 5 below 51. Integration and learnability were the strongest items (Table~\ref{tab:sus-items}); the weakest concerned autonomy, need for support (9 of 30 agreed) and confidence, consistent with a class in which 80\% had never used a judge.
 
-\begin{figure}[t]
+\begin{table}[t]
 \centering
 \begin{minipage}[c]{0.46\textwidth}
 \centering
 \includegraphics[width=\textwidth]{figures/survey_sus_bands.png}
-\caption{Distribution of SUS scores among the 30 respondents, by grade band.}
+\captionof{figure}{Distribution of SUS scores among the 30 respondents, by grade band.}
 \label{fig:sus-bands}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.5\textwidth}
 \centering
 \scriptsize
-\captionof{table}{Mean answer per SUS item (n = 30, scale 1--5). For negative items, lower is better.}
+\caption{Mean answer per SUS item (n = 30, scale 1--5). For negative items, lower is better.}
 \label{tab:sus-items}
 \begin{tabular}{lr}
 \hline
@@ -155,14 +162,14 @@ The scripts and raw data behind these figures are in the repository's \texttt{be
 \hline
 \end{tabular}
 \end{minipage}
-\end{figure}
+\end{table}
 
 \textbf{Perceived usefulness of the feedback.} The classroom flow scored highest (Table~\ref{tab:survey-items}): 24 of 30 fully agreed that joining the class and finding the list was easy. The 23 students who used AI hints rated them helpful without giving the answer; the judge's own feedback was rated lower, and the gain in confidence was the lowest item. Every student used the code editor, not blocks or Parsons.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Activity-specific items of the student questionnaire for exercise lists.}
+\caption{Activity-specific Likert items of the student questionnaire for exercise lists.}
 \label{tab:survey-items}
 \begin{tabular}{lrr}
 \hline
