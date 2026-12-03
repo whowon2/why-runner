@@ -12,13 +12,13 @@ The paper was reframed in `paper-scientific-rewrite` (PR #126). The reviewer's c
 
 **Goals:** answer every review item in text or in the reply table, use only verified facts, and keep EN/pt in sync within the page limit (14 pages).
 
-**Non-Goals:** new data collection, querying the production DB, changing the ethics wording, editing the banner or deck.
+**Non-Goals:** new data collection (production DB only read, read-only, for class size and timing, at the author's request), changing the ethics wording, editing the banner or deck.
 
 ## Decisions
 
 - **Pending marker.** `\pending{...}` (red) marked author-only details during the review; all were resolved with the author and the production DB (read-only) and the macro was removed.
 - **CI.** Report a t-based 95% CI from the stored mean/SD (72.1 ± 2.045·18.3/√30 = 65.3–78.9) and a one-sample t-test against 68 (t ≈ 1.23, p ≈ 0.23). This replaces the earlier z-based 65.6–78.6. It says plainly that the mean is not significantly above 68.
-- **Likert distributions.** Show the distribution counts the repo has (e.g., 24 of 30 chose 5 on "join"). Full per-point distributions are a pending item that needs the CSV export.
+- **Likert distributions.** Full per-point counts from the survey CSV export (author's Downloads, not checked in).
 - **Table 1.** Add CodeAid and a "source year" header row. Replace "Explanatory (LLM) feedback" with two rows: "Feedback beyond the verdict (test data, diff, author-defined)" and "LLM explanations". Rename "Feedback sees the failing test" to "LLM receives the judge's test result".
 - **Models.** Cite the provider model pages (accessed Dec 2026) instead of the 2023 Gemini report.
 - **Figure 1.** Crop the existing screenshot to the statement and failing-attempt column (pre-evaluation UI, 2026-10-16). Both language versions use the same image, since the UI is in Portuguese.
