@@ -16,7 +16,7 @@ The paper was reframed in `paper-scientific-rewrite` (PR #126). The reviewer's c
 
 ## Decisions
 
-- **Pending marker.** `\pending{...}` (red, bracketed) marks details only the author knows. It is visible so the PDF can't be submitted with gaps by accident. The alternative, LaTeX comments, would silently drop the gaps.
+- **Pending marker.** `\pending{...}` (red) marked author-only details during the review; all were resolved with the author and the production DB (read-only) and the macro was removed.
 - **CI.** Report a t-based 95% CI from the stored mean/SD (72.1 ± 2.045·18.3/√30 = 65.3–78.9) and a one-sample t-test against 68 (t ≈ 1.23, p ≈ 0.23). This replaces the earlier z-based 65.6–78.6. It says plainly that the mean is not significantly above 68.
 - **Likert distributions.** Show the distribution counts the repo has (e.g., 24 of 30 chose 5 on "join"). Full per-point distributions are a pending item that needs the CSV export.
 - **Table 1.** Add CodeAid and a "source year" header row. Replace "Explanatory (LLM) feedback" with two rows: "Feedback beyond the verdict (test data, diff, author-defined)" and "LLM explanations". Rename "Feedback sees the failing test" to "LLM receives the judge's test result".
