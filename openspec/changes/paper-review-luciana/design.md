@@ -28,3 +28,7 @@ The paper was reframed in `paper-scientific-rewrite` (PR #126). The reviewer's c
 - [Page overflow from the added methodology] → tighten wording elsewhere and check the page count after the build.
 - [Pending markers left in] → the reply lists each one, and the commit message flags them.
 - [Run.codes claims lost] → keep only the FAPESP-backed facts and ask the author whether an accessible source exists.
+
+## Merge with PR #128 (examiner revisions)
+
+Kept #128's Background section, questionnaire parts (a)–(d), instrument-attributed abstract, `flafter`, Table 1 wording ("informed by"), course translation and semicolon contributions, on top of this change's text. To stay at 14 pages: Table 4 (post-test changes) folded into one sentence, Figure 1 set beside its caption, and wording tightened in related work, implementation, validation, discussion, limitations, future work and conclusion. No claim or number changed.
