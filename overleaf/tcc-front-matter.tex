@@ -1,0 +1,95 @@
+% Pre-textual elements for the TCC deposit at IFMG Campus Ouro Branco
+% (RI-IFMG), following pages 1-4 of Template_TCC_CampusOB_IFMG_2026:
+% capa, folha de rosto, ficha catalográfica (verso of the folha de rosto)
+% and ata de defesa. Shared by main.tex and main-ptbr.tex; only the title
+% differs. Requires \usepackage{pdfpages}.
+%
+% Page counting follows ABNT NBR 14724 as in the template: the capa is not
+% counted, pages are counted from the folha de rosto, and numbers are only
+% printed (top right) from the article's first page on (\tccstartnumbering).
+%
+% Ficha and ata: drop the PDFs received from the library and the
+% orientadora at deposit/ficha-catalografica.pdf and deposit/ata-defesa.pdf
+% and rebuild. While a file is missing, a placeholder page is printed.
+
+\newcommand{\tccauthor}{Juan Israel dos Anjos}
+\newcommand{\tccadvisor}{Suelen Mapa de Paula}
+\newcommand{\tccplace}{Ouro Branco}
+\newcommand{\tccyear}{2026}
+
+% Page number in the header, right-aligned (ABNT); empty footer.
+\makeatletter
+\def\ps@tccnumbered{%
+  \def\@oddhead{\hfil\normalsize\thepage}\let\@evenhead\@oddhead
+  \def\@oddfoot{}\let\@evenfoot\@oddfoot}
+\makeatother
+
+% Includes #1 (all pages) when it exists, else a placeholder page saying #2.
+\newcommand{\tccslot}[2]{%
+  \IfFileExists{#1}{%
+    \includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{#1}%
+  }{%
+    \begin{otherlanguage}{brazilian}
+    \thispagestyle{empty}
+    \null\vfill
+    \begin{center}
+      \fbox{\parbox{0.8\textwidth}{\centering\vspace{1em}
+        \textbf{#2}\\[0.5em]
+        (página reservada: será substituída pelo documento\\
+        \texttt{\detokenize{#1}})\vspace{1em}}}
+    \end{center}
+    \vfill
+    \end{otherlanguage}
+    \clearpage
+  }}
+
+\newcommand{\tccfrontmatter}[1]{%
+  \begin{otherlanguage}{brazilian}
+  % Capa (not counted).
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{-1cm}
+    {\bfseries INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA\\
+      DE MINAS GERAIS (IFMG)\\
+      CAMPUS OURO BRANCO\par}
+    \vfill
+    {\bfseries\MakeUppercase{\tccauthor}\par}
+    \vfill
+    {\large\bfseries #1\par}
+    \vfill\vfill
+    {\bfseries \tccplace\\ \tccyear\par}
+  \end{center}
+  \clearpage
+  % Folha de rosto: first counted page.
+  \setcounter{page}{1}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{-1cm}
+    {\bfseries\MakeUppercase{\tccauthor}\par}
+    \vfill
+    {\large\bfseries #1\par}
+    \vfill
+  \end{center}
+  \hfill\begin{minipage}{0.55\textwidth}
+    \setlength{\parindent}{0pt}
+    Trabalho de Conclusão de Curso apresentado ao Instituto Federal de
+    Minas Gerais -- Campus Ouro Branco, como parte dos requisitos exigidos
+    para a conclusão do curso de Sistemas de Informação.
+
+    \vspace{1.5em}
+    Orientadora: \tccadvisor
+  \end{minipage}
+  \begin{center}
+    \vfill\vfill
+    {\bfseries \tccplace\\ \tccyear\par}
+  \end{center}
+  \clearpage
+  \end{otherlanguage}
+  % Ficha catalográfica (verso of the folha de rosto) and ata de defesa.
+  \tccslot{deposit/ficha-catalografica.pdf}{FICHA CATALOGRÁFICA}%
+  \tccslot{deposit/ata-defesa.pdf}{ATA DE DEFESA DO TRABALHO DE CONCLUSÃO DE CURSO}%
+}
+
+% Call right after \maketitle: numbers the article pages, including the
+% first one (sbc-template.sty forces it to the empty style).
+\newcommand{\tccstartnumbering}{\pagestyle{tccnumbered}\thispagestyle{tccnumbered}}
