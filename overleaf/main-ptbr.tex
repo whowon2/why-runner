@@ -17,6 +17,7 @@
 \usepackage{flafter} % floats never appear before their first mention
 \usepackage{array}
 \usepackage{xurl}
+\usepackage{pdfpages}
 
 \sloppy
 \setlength{\belowcaptionskip}{6pt}
@@ -30,7 +31,8 @@
 \newcommand{\bibaccessed}{Acesso em: nov. 2026}
 \newcommand{\bibaccesseddec}{Acesso em: dez. 2026}
 
-\title{Um Juiz Online com Feedback Guiado por IA\\para o Ensino Introdutório de Programação}
+\newcommand{\TCCTITLE}{Um Juiz Online com Feedback Guiado por IA\\para o Ensino Introdutório de Programação}
+\title{\TCCTITLE}
 
 \author{Juan Israel dos Anjos, Suelen Mapa de Paula}
 
@@ -41,18 +43,29 @@
   \email{juaniwk3@gmail.com, suelen.mapa@ifmg.edu.br}
 }
 
+\input{tcc-front-matter}
+
 \begin{document}
 
+% IFMG Campus Ouro Branco pre-textual elements (capa, folha de rosto, ficha,
+% ata); see tcc-front-matter.tex.
+\tccfrontmatter{\TCCTITLE}
+
 \maketitle
+\tccstartnumbering
 
 \begin{otherlanguage}{english}
 \begin{abstract}
   Online judges give novice programmers immediate correction, but most were designed for contests: a failed submission returns a verdict such as ``Wrong Answer'', which may not be enough to help a beginner find and fix the error. This paper asks how an online judge can be designed to support the teaching of introductory programming, and how novices perceive it in class. Following design-based research, we built WhyRunner, an educational judge that combines teacher-curated lessons, failure reports that do not show hidden tests to students, and AI hints generated from the failed submission and instructed to explain the error without giving the fix. In a first classroom use, 30 first-year technical high-school students, 24 of whom had never used a judge, solved an exercise list and answered a questionnaire combining the System Usability Scale (SUS), Likert items on the activity, and open questions. The mean SUS score was 72.1 (95\% CI 65.3--78.9), not statistically different from the benchmark of 68; in the open answers, the AI hints were the most cited help, and strict output matching was the most frequent complaint. The evidence is limited to students' perceptions in one lesson.
+
+  \smallskip\noindent\textbf{Keywords:} Online judge; Programming education; Automated feedback; Artificial intelligence; Usability.
 \end{abstract}
 \end{otherlanguage}
 
 \begin{resumo}
   Juízes online dão correção imediata a programadores iniciantes, mas a maioria foi projetada para competições: uma submissão com falha devolve um veredito como ``Resposta Errada'', o que pode não bastar para ajudar um iniciante a encontrar e corrigir o erro. Este artigo investiga como um juiz online pode ser projetado para apoiar o ensino introdutório de programação e como iniciantes o percebem em sala. Seguindo a pesquisa baseada em design, construímos o WhyRunner, um juiz educacional que combina aulas curadas pelo professor, relatórios de falha que não mostram os testes ocultos ao aluno e dicas de IA geradas a partir da submissão com falha e instruídas a explicar o erro sem entregar a correção. Num primeiro uso em sala, 30 alunos do primeiro ano do ensino médio técnico, 24 dos quais nunca tinham usado um juiz, resolveram uma lista de exercícios e responderam a um questionário que combina a System Usability Scale (SUS), itens Likert sobre a atividade e perguntas abertas. A nota SUS média foi 72,1 (IC 95\% 65,3--78,9), sem diferença estatística em relação à referência de 68; nas respostas abertas, as dicas de IA foram a ajuda mais citada, e a exigência de saída idêntica foi a queixa mais frequente. A evidência se limita à percepção dos alunos em uma aula.
+
+  \smallskip\noindent\textbf{Palavras-chave:} Juiz online; Ensino de programação; Feedback automático; Inteligência artificial; Usabilidade.
 \end{resumo}
 
 \section{Introdução}
